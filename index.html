@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatorio del Ecosistema Cuántico Peruano</title>
+  <meta name="description" content="Quiénes hacen ciencia y tecnología cuántica en el Perú, con sus fuentes a la vista.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-inicio>
+  <a class="saltar" href="#directorio">Ir al directorio</a>
+
+  <header class="portada">
+    <canvas class="arte" id="arte-portada" aria-hidden="true"></canvas>
+    <div class="portada-barra"><button type="button" class="abrir-menu" id="abrir-menu" aria-haspopup="dialog"><i aria-hidden="true"></i>Menú</button></div>
+    <h1 class="cabecera">
+      <span class="cabecera-grande">Cuántico</span>
+      <span class="cabecera-nombre">Observatorio del Ecosistema Cuántico Peruano</span>
+    </h1>
+    <p class="portada-tema">Quiénes hacen <em>cuántica</em> en&nbsp;el&nbsp;Perú</p>
+  </header>
+
+  <main>
+    <section id="contexto" aria-labelledby="titulo-contexto">
+      <div class="cubit" id="cubit">
+        <h2 id="titulo-contexto">¿Qué es lo cuántico?</h2>
+        <div class="cubit-cifras" aria-hidden="true"><span>0</span><span>1</span></div>
+        <div class="cubit-pie">
+          <p class="cubit-texto" id="cubit-texto" aria-live="polite">Es 0 y 1 a la vez. Hasta que lo miras.</p>
+          <div>
+            <button type="button" id="cubit-boton">Mirar</button>
+            <p id="cubit-historial">Esto es un cúbit. Toca en cualquier parte.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contexto-intro">
+        <p class="entrada">Es la física de lo muy pequeño: átomos, electrones y partículas de luz. Ahí la naturaleza sigue otras reglas. Toca estas tres.</p>
+      </div>
+
+      <div class="triptico">
+        <article>
+          <div class="pieza"><button type="button" class="moneda" id="moneda" aria-label="Moneda"><i><span>Cara</span><span>Cruz</span></i></button></div>
+          <h3>Superposición</h3>
+          <p id="moneda-texto" aria-live="polite">Mientras gira, no es cara ni cruz. Tócala.</p>
+        </article>
+        <article>
+          <div class="pieza par" id="par">
+            <button type="button" aria-label="Primera partícula">?</button>
+            <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q25 0 50 20T100 20T150 20T200 20"/><path d="M0 20Q25 40 50 20T100 20T150 20T200 20"/></svg>
+            <button type="button" aria-label="Segunda partícula">?</button>
+          </div>
+          <h3>Entrelazamiento</h3>
+          <p id="par-texto" aria-live="polite">Dos partículas conectadas, aunque estén lejos. Toca una.</p>
+        </article>
+        <article>
+          <div class="pieza"><canvas class="ondas" id="ondas" aria-hidden="true"></canvas></div>
+          <h3>Interferencia</h3>
+          <p>Dos ondas se suman o se cancelan. Muévelas.</p>
+          <input type="range" id="distancia" min="0" max="100" value="45" aria-label="Distancia entre las ondas">
+        </article>
+      </div>
+
+      <div class="mitos">
+        <div>
+          <h2>¿Mito o verdad?</h2>
+          <p>Se dicen muchas cosas sobre la cuántica. ¿Cuáles te crees?</p>
+        </div>
+        <div class="mazo" id="mazo" aria-live="polite"></div>
+      </div>
+
+      <div class="diario">
+        <h2>Ya lo usas todos los días</h2>
+        <div>
+          <details name="diario"><summary>Tu celular</summary><p>Sus chips tienen miles de millones de interruptores diminutos. Funcionan gracias a cómo se mueven los electrones en el silicio.</p></details>
+          <details name="diario"><summary>Internet por fibra</summary><p>Los datos viajan como luz láser. Y el láser existe porque los átomos sueltan luz en paquetes exactos.</p></details>
+          <details name="diario"><summary>Una luz LED</summary><p>Los electrones bajan de un nivel de energía a otro y sueltan luz. El tamaño del salto decide el color.</p></details>
+          <details name="diario"><summary>Una resonancia</summary><p>La máquina del hospital escucha el espín, una propiedad cuántica, de los átomos de hidrógeno de tu cuerpo.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="evolucion" id="evolucion" aria-labelledby="titulo-evolucion">
+      <canvas class="arte" id="arte-evolucion" aria-hidden="true"></canvas>
+      <h2 id="titulo-evolucion">Evolución</h2>
+      <ol class="linea" tabindex="0" aria-label="Línea de tiempo, se desplaza hacia el costado">
+        <li>
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Max_Planck_%281858-1947%29.jpg/500px-Max_Planck_%281858-1947%29.jpg" alt="Max Planck" loading="lazy">
+            <figcaption>Max Planck, hacia 1930<br><a href="https://commons.wikimedia.org/wiki/File:Max_Planck_(1858-1947).jpg" target="_blank" rel="noopener noreferrer">Transocean Berlin, dominio público</a></figcaption>
+          </figure>
+          <strong>1900</strong>
+          <h3>La energía va en paquetes</h3>
+          <p>Max Planck propone que la energía se emite en cantidades fijas, los cuantos.</p>
+          <a class="enlace" href="https://www.nobelprize.org/prizes/physics/1918/planck/facts/" target="_blank" rel="noopener noreferrer">Premio Nobel</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Bundesarchiv_Bild183-R57262%2C_Werner_Heisenberg.jpg" alt="Werner Heisenberg" loading="lazy">
+            <figcaption>Werner Heisenberg, 1933<br><a href="https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild183-R57262,_Werner_Heisenberg.jpg" target="_blank" rel="noopener noreferrer">Bundesarchiv, Bild 183-R57262, CC BY-SA 3.0 DE</a></figcaption>
+          </figure>
+          <strong>1925</strong>
+          <h3>Nace la mecánica cuántica</h3>
+          <p>Werner Heisenberg publica el artículo que abre la teoría moderna.</p>
+          <a class="enlace" href="https://doi.org/10.1007/BF01328377" target="_blank" rel="noopener noreferrer">Heisenberg, 1925</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/John_Bell_commenting_the_famous_Bell%27s_inequalities_%288206244%29.jpg/500px-John_Bell_commenting_the_famous_Bell%27s_inequalities_%288206244%29.jpg" alt="John Bell" loading="lazy">
+            <figcaption>John Bell, 1982<br><a href="https://commons.wikimedia.org/wiki/File:John_Bell_commenting_the_famous_Bell%27s_inequalities_(8206244).jpg" target="_blank" rel="noopener noreferrer">CERN, CC BY 4.0</a></figcaption>
+          </figure>
+          <strong>1964</strong>
+          <h3>Una prueba para el entrelazamiento</h3>
+          <p>John Bell muestra cómo comprobar en un experimento si el mundo es tan extraño como dice la teoría.</p>
+          <a class="enlace" href="https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195" target="_blank" rel="noopener noreferrer">Bell, 1964</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/RichardFeynman-PaineMansionWoods1984_copyrightTamikoThiel_bw.jpg" alt="Richard Feynman" loading="lazy">
+            <figcaption>Richard Feynman, 1984<br><a href="https://commons.wikimedia.org/wiki/File:RichardFeynman-PaineMansionWoods1984_copyrightTamikoThiel_bw.jpg" target="_blank" rel="noopener noreferrer">Tamiko Thiel, CC BY-SA 3.0</a></figcaption>
+          </figure>
+          <strong>1982</strong>
+          <h3>La idea de una computadora cuántica</h3>
+          <p>Richard Feynman plantea simular la naturaleza con máquinas que sigan sus mismas reglas.</p>
+          <a class="enlace" href="https://doi.org/10.1007/BF02650179" target="_blank" rel="noopener noreferrer">Feynman, 1982</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png/500px-Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png" alt="Peter Shor" loading="lazy">
+            <figcaption>Peter Shor, ceremonia de la Medalla Dirac 2017<br><a href="https://commons.wikimedia.org/wiki/File:Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png" target="_blank" rel="noopener noreferrer">ICTP, CC BY 3.0</a></figcaption>
+          </figure>
+          <strong>1994</strong>
+          <h3>Un algoritmo que cambia todo</h3>
+          <p>Peter Shor muestra que una computadora cuántica podría factorizar números enormes con rapidez.</p>
+          <a class="enlace" href="https://doi.org/10.1109/SFCS.1994.365700" target="_blank" rel="noopener noreferrer">Shor, 1994</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Alain_Aspect.jpg/500px-Alain_Aspect.jpg" alt="Alain Aspect" loading="lazy">
+            <figcaption>Alain Aspect, 2023<br><a href="https://commons.wikimedia.org/wiki/File:Alain_Aspect.jpg" target="_blank" rel="noopener noreferrer">Alain Herzog / EPFL, CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <strong>2022</strong>
+          <h3>Nobel al entrelazamiento</h3>
+          <p>Alain Aspect, John Clauser y Anton Zeilinger reciben el Nobel de Física por sus experimentos con fotones entrelazados.</p>
+          <a class="enlace" href="https://www.nobelprize.org/prizes/physics/2022/summary/" target="_blank" rel="noopener noreferrer">Premio Nobel</a>
+        </li>
+        <li>
+          <figure>
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Alice_and_Bob_Cryostat.jpg/500px-Alice_and_Bob_Cryostat.jpg" alt="Criostato de una computadora cuántica" loading="lazy">
+            <figcaption>Criostato de Alice &amp; Bob, 2024<br><a href="https://commons.wikimedia.org/wiki/File:Alice_and_Bob_Cryostat.jpg" target="_blank" rel="noopener noreferrer">Nilhope, CC BY-SA 4.0</a></figcaption>
+          </figure>
+          <strong>2025</strong>
+          <h3>Un año dedicado a la cuántica</h3>
+          <p>Se celebra el Año Internacional de la Ciencia y la Tecnología Cuánticas, a cien años del trabajo de Heisenberg.</p>
+          <a class="enlace" href="https://www.unesco.org/en/years/quantum-science-technology" target="_blank" rel="noopener noreferrer">UNESCO</a>
+        </li>
+        <li>
+          <strong>Perú</strong>
+          <h3>Hitos del ecosistema peruano</h3>
+          <p class="falta">FALTA INFO</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="directorio" id="directorio" aria-labelledby="titulo-directorio">
+      <div class="directorio-cabeza">
+        <h2 id="titulo-directorio">Directorio</h2>
+        <p>Universidades, grupos y comunidades. Cada ficha enlaza la fuente de donde sale su información.</p>
+      </div>
+      <div class="controles">
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+        <label class="buscador">
+          <span class="oculto">Buscar en el directorio</span>
+          <input type="search" id="buscar" placeholder="Buscar nombre o tema" autocomplete="off">
+        </label>
+      </div>
+      <p class="oculto" id="conteo" aria-live="polite"></p>
+      <ul class="indice" id="indice"></ul>
+    </section>
+
+    <section class="mapa-seccion" id="seccion-mapa" aria-labelledby="titulo-mapa">
+      <div class="mapa-cabeza">
+        <h2 id="titulo-mapa">Mapa</h2>
+        <p>Los actores se agrupan por ciudad mientras se confirma su ubicación exacta.</p>
+      </div>
+      <div class="mapa-lienzo"><div id="mapa"></div></div>
+      <div class="mapa-panel">
+        <div id="mapa-detalle" aria-live="polite"></div>
+        <div id="mapa-lista"></div>
+      </div>
+    </section>
+    <!-- Secciones sin datos todavía: reemplazar cada "reservado-caja" cuando llegue la información -->
+    <div class="comunidad">
+      <section class="reservado" id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">Proyectos e iniciativas</h2>
+        <p>Lo que está creando la comunidad cuántica del país.</p>
+        <div class="reservado-caja"><p class="falta">FALTA INFO</p><p>Aquí irán el nombre, el objetivo, quiénes participan y la fuente.</p></div>
+        <div class="tarjetas" data-tipo="proyecto"></div>
+        <p class="publicar-enlace"><a class="boton" href="publicar.html?tipo=proyecto">Publicar un proyecto</a></p>
+      </section>
+      <section class="reservado" id="oportunidades" aria-labelledby="titulo-oportunidades">
+        <h2 id="titulo-oportunidades">Oportunidades</h2>
+        <p>Becas, convocatorias, escuelas y puestos de investigación.</p>
+        <div class="reservado-caja"><p class="falta">FALTA INFO</p><p>Aquí irán el tipo, la fecha límite, los requisitos y el enlace para postular.</p></div>
+        <div class="tarjetas" data-tipo="oportunidad"></div>
+        <p class="publicar-enlace"><a class="boton" href="publicar.html?tipo=oportunidad">Publicar una oportunidad</a></p>
+      </section>
+      <section class="reservado" id="eventos" aria-labelledby="titulo-eventos">
+        <h2 id="titulo-eventos">Eventos</h2>
+        <p>Congresos, charlas, talleres y hackatones.</p>
+        <div class="reservado-caja"><p class="falta">FALTA INFO</p><p>Aquí irán la fecha, el lugar, quién organiza y el enlace de inscripción.</p></div>
+        <div class="tarjetas" data-tipo="evento"></div>
+        <p class="publicar-enlace"><a class="boton" href="publicar.html?tipo=evento">Publicar un evento</a></p>
+      </section>
+    </div>
+
+    <section class="foro-portada" id="foro" aria-labelledby="titulo-foro">
+      <h2 id="titulo-foro">Foro</h2>
+      <div>
+        <p class="entrada">Pregunta, opina y conoce a otras personas interesadas en lo cuántico.</p>
+        <ul class="foro-ultimos" id="foro-ultimos"></ul>
+        <a class="boton" href="foro.html">Entrar al foro</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Observatorio del Ecosistema Cuántico Peruano</p>
+    <p>Versión de diseño. La información está en revisión.</p>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin></script>
+  <script type="module" src="js/menu.js"></script>
+  <script type="module" src="js/contexto.js"></script>
+  <script type="module" src="js/inicio.js"></script>
+</body>
+</html>
